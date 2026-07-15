@@ -1,0 +1,37 @@
+# ========== 日志 ==========
+*.log
+
+# ========== Redis持久化 ==========
+dump.rdb
+
+# ========== Java/Maven构建产物 ==========
+zhiron-maas-ai/target/
+*.class
+*.jar
+*.war
+
+# ========== Node前端构建产物 ==========
+zhiron-maas-ui/node_modules/
+zhiron-maas-ui/dist/
+
+# ========== IDE ==========
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+
+# ========== OS ==========
+.DS_Store
+Thumbs.db
+
+# ========== 个人配置/笔记 ==========
+.claude/
+.playwright-mcp/
+111/
+任务/
+项目经历-*.md
+PROJECT_CONTEXT.md
+
+# ========== 截图（如需展示请手动上传到GitHub Release） ==========
+*.png

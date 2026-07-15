@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhiron.maas.ai.mapper.AiCallLogMapper">
+
+    <resultMap id="BaseResultMap" type="com.zhiron.maas.ai.entity.AiCallLog">
+        <id column="id" property="id"/>
+        <result column="request_id" property="requestId"/>
+        <result column="model_type" property="modelType"/>
+        <result column="model_name" property="modelName"/>
+        <result column="prompt" property="prompt"/>
+        <result column="response" property="response"/>
+        <result column="prompt_tokens" property="promptTokens"/>
+        <result column="completion_tokens" property="completionTokens"/>
+        <result column="total_tokens" property="totalTokens"/>
+        <result column="cost_amount" property="costAmount"/>
+        <result column="duration_ms" property="durationMs"/>
+        <result column="status" property="status"/>
+        <result column="error_msg" property="errorMsg"/>
+        <result column="user_id" property="userId"/>
+        <result column="create_time" property="createTime"/>
+    </resultMap>
+
+    <select id="selectTotalCostByUserId" resultType="java.math.BigDecimal">
+        SELECT COALESCE(SUM(cost_amount), 0) FROM ai_call_log
+        WHERE user_id = #{userId}
+        <if test="startTime != null">
+            AND create_time &gt;= #{startTime}
+        </if>
+        <if test="endTime != null">
+            AND create_time &lt;= #{endTime}
+        </if>
+    </select>
+
+    <select id="selectTotalTokensByModelType" resultType="java.lang.Long">
+        SELECT COALESCE(SUM(total_tokens), 0) FROM ai_call_log
+        WHERE model_type = #{modelType} AND status = '1'
+        <if test="startTime != null">
+            AND create_time &gt;= #{startTime}
+        </if>
+        <if test="endTime != null">
+            AND create_time &lt;= #{endTime}
+        </if>
+    </select>
+
+    <select id="selectModelStats" resultType="com.zhiron.maas.ai.vo.ModelStatsVO">
+        SELECT model_type AS modelType,
+               COUNT(*) AS callCount,
+               COALESCE(SUM(total_tokens), 0) AS totalTokens
+        FROM ai_call_log
+        WHERE status = '1'
+        GROUP BY model_type
+        ORDER BY callCount DESC
+    </select>
+
+    <select id="selectUserTop10" resultType="com.zhiron.maas.ai.vo.UserStatsVO">
+        SELECT l.user_id AS userId,
+               COALESCE(u.username, CONCAT('user_', l.user_id)) AS username,
+               COUNT(*) AS callCount,
+               COALESCE(SUM(l.total_tokens), 0) AS totalTokens
+        FROM ai_call_log l
+        LEFT JOIN sys_user u ON l.user_id = u.user_id
+        WHERE l.status = '1'
+        GROUP BY l.user_id, u.username
+        ORDER BY callCount DESC
+        LIMIT 10
+    </select>
+
+    <select id="selectDailyTrend" resultType="java.util.HashMap">
+        SELECT DATE_FORMAT(create_time, '%m-%d') AS dates,
+               COUNT(*) AS callCounts,
+               COALESCE(SUM(total_tokens), 0) AS tokenCounts
+        FROM ai_call_log
+        WHERE create_time >= DATE_SUB(CURDATE(), INTERVAL #{days} DAY)
+        GROUP BY DATE_FORMAT(create_time, '%m-%d')
+        ORDER BY dates
+    </select>
+
+</mapper>

@@ -1,0 +1,464 @@
+@import './variables.css';
+
+/* ==================== Reset & Base ==================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #app {
+  height: 100%;
+  width: 100%;
+  font-family: var(--font-sans);
+  background: var(--bg-body);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: #f0f2f5;
+}
+
+/* ==================== Scrollbar ==================== */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.3);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.5);
+}
+
+/* ==================== Card ==================== */
+.glass-card {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-base);
+}
+
+.glass-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: #cbd5e1;
+}
+
+/* ==================== Element UI Override ==================== */
+
+/* --- Button --- */
+.el-button--primary {
+  background: var(--color-primary-gradient) !important;
+  border: none !important;
+  border-radius: var(--radius-md) !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.02em;
+  transition: all var(--transition-base) !important;
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.25) !important;
+}
+
+.el-button--primary:hover {
+  background: var(--color-primary-gradient-hover) !important;
+  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.35) !important;
+  transform: translateY(-1px);
+}
+
+.el-button--default {
+  background: #ffffff !important;
+  border: 1px solid var(--border-color) !important;
+  color: var(--text-secondary) !important;
+  border-radius: var(--radius-md) !important;
+}
+
+.el-button--default:hover {
+  border-color: var(--color-primary) !important;
+  color: var(--color-primary) !important;
+  background: rgba(99, 102, 241, 0.04) !important;
+}
+
+.el-button--danger {
+  background: linear-gradient(135deg, #ef4444, #f87171) !important;
+  border: none !important;
+  border-radius: var(--radius-md) !important;
+}
+
+.el-button--danger:hover {
+  background: linear-gradient(135deg, #f87171, #fca5a5) !important;
+  box-shadow: 0 4px 16px rgba(239, 68, 68, 0.25) !important;
+}
+
+.el-button--success {
+  background: linear-gradient(135deg, #10b981, #34d399) !important;
+  border: none !important;
+  border-radius: var(--radius-md) !important;
+}
+
+.el-button--text {
+  color: var(--color-primary) !important;
+}
+
+.el-button--text:hover {
+  color: var(--color-primary-light) !important;
+}
+
+/* --- Input --- */
+.el-input__inner {
+  background: #ffffff !important;
+  border: 1px solid var(--border-color) !important;
+  color: var(--text-primary) !important;
+  border-radius: var(--radius-md) !important;
+  transition: all var(--transition-base) !important;
+}
+
+.el-input__inner:focus {
+  border-color: var(--color-primary) !important;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1) !important;
+}
+
+.el-input__inner::placeholder {
+  color: var(--text-muted) !important;
+}
+
+.el-textarea__inner {
+  background: #ffffff !important;
+  border: 1px solid var(--border-color) !important;
+  color: var(--text-primary) !important;
+  border-radius: var(--radius-md) !important;
+}
+
+.el-textarea__inner:focus {
+  border-color: var(--color-primary) !important;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1) !important;
+}
+
+/* --- Select --- */
+.el-select .el-input__inner {
+  background: #ffffff !important;
+  border: 1px solid var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+.el-select-dropdown {
+  background: #ffffff !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.el-select-dropdown__item {
+  color: var(--text-secondary) !important;
+}
+
+.el-select-dropdown__item.hover,
+.el-select-dropdown__item:hover {
+  background: rgba(99, 102, 241, 0.06) !important;
+  color: var(--text-primary) !important;
+}
+
+.el-select-dropdown__item.selected {
+  color: var(--color-primary) !important;
+  font-weight: 600 !important;
+}
+
+/* --- Table --- */
+.el-table__empty-text {
+  color: var(--text-muted) !important;
+}
+
+.el-table .sort-caret.ascending {
+  border-bottom-color: var(--text-muted) !important;
+}
+
+.el-table .sort-caret.descending {
+  border-top-color: var(--text-muted) !important;
+}
+
+/* --- Pagination --- */
+.el-pagination {
+  color: var(--text-secondary) !important;
+}
+
+.el-pagination .btn-prev,
+.el-pagination .btn-next {
+  background: #ffffff !important;
+  color: var(--text-secondary) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: var(--radius-md) !important;
+}
+
+.el-pager li {
+  background: #ffffff !important;
+  color: var(--text-secondary) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: var(--radius-md) !important;
+  margin: 0 2px;
+}
+
+.el-pager li.active {
+  background: var(--color-primary-gradient) !important;
+  color: #fff !important;
+  border: none !important;
+}
+
+.el-pagination__total {
+  color: var(--text-muted) !important;
+}
+
+.el-pagination__jump {
+  color: var(--text-muted) !important;
+}
+
+/* --- Dialog --- */
+.el-dialog {
+  background: #ffffff !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: var(--radius-xl) !important;
+  box-shadow: var(--shadow-xl) !important;
+}
+
+.el-dialog__header {
+  border-bottom: 1px solid var(--border-color);
+  padding: 20px 24px !important;
+}
+
+.el-dialog__title {
+  color: var(--text-primary) !important;
+  font-weight: 600 !important;
+}
+
+.el-dialog__body {
+  color: var(--text-primary) !important;
+  padding: 24px !important;
+}
+
+.el-dialog__headerbtn .el-dialog__close {
+  color: var(--text-muted) !important;
+}
+
+/* --- Form --- */
+.el-form-item__label {
+  color: var(--text-secondary) !important;
+  font-weight: 500 !important;
+}
+
+/* --- Switch --- */
+.el-switch__core {
+  border-radius: var(--radius-full) !important;
+}
+
+/* --- Radio Button --- */
+.el-radio-button__inner {
+  background: #ffffff !important;
+  border: 1px solid var(--border-color) !important;
+  color: var(--text-secondary) !important;
+}
+
+.el-radio-button__orig-radio:checked + .el-radio-button__inner {
+  background: var(--color-primary-gradient) !important;
+  border-color: transparent !important;
+  color: #fff !important;
+  box-shadow: -1px 0 0 0 transparent !important;
+}
+
+/* --- Tabs --- */
+.el-tabs__item {
+  color: var(--text-muted) !important;
+}
+
+.el-tabs__item.is-active {
+  color: var(--color-primary) !important;
+}
+
+.el-tabs__active-bar {
+  background: var(--color-primary-gradient) !important;
+}
+
+/* --- Tag --- */
+.el-tag {
+  border-radius: var(--radius-full) !important;
+}
+
+/* --- Breadcrumb --- */
+.el-breadcrumb__inner {
+  color: var(--text-muted) !important;
+  font-weight: 400 !important;
+}
+
+.el-breadcrumb__inner.is-link:hover {
+  color: var(--color-primary) !important;
+}
+
+.el-breadcrumb__separator {
+  color: var(--text-muted) !important;
+}
+
+/* --- Message --- */
+.el-message {
+  background: #ffffff !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.el-message__content {
+  color: var(--text-primary) !important;
+}
+
+/* --- MessageBox --- */
+.el-message-box {
+  background: #ffffff !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: var(--radius-xl) !important;
+}
+
+.el-message-box__title {
+  color: var(--text-primary) !important;
+}
+
+.el-message-box__message {
+  color: var(--text-secondary) !important;
+}
+
+/* --- Popover --- */
+.el-popover {
+  background: #ffffff !important;
+  border: 1px solid var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+/* --- Card --- */
+.el-card {
+  background: #ffffff !important;
+  border: 1px solid var(--border-color) !important;
+  color: var(--text-primary) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+.el-card__header {
+  border-bottom: 1px solid var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+.el-card__body {
+  color: var(--text-primary) !important;
+}
+
+/* --- Descriptions --- */
+.el-descriptions {
+  color: var(--text-primary) !important;
+}
+
+.el-descriptions-item__label {
+  background: #f8fafc !important;
+  color: var(--text-secondary) !important;
+}
+
+.el-descriptions-item__content {
+  background: #ffffff !important;
+  color: var(--text-primary) !important;
+}
+
+.el-descriptions__body {
+  background: #ffffff !important;
+}
+
+.el-descriptions__table {
+  border-color: var(--border-color) !important;
+}
+
+.el-descriptions__table td,
+.el-descriptions__table th {
+  border-color: var(--border-color) !important;
+}
+
+/* --- Checkbox --- */
+.el-checkbox__label {
+  color: var(--text-secondary) !important;
+}
+
+.el-checkbox__input.is-checked + .el-checkbox__label {
+  color: var(--color-primary) !important;
+}
+
+.el-checkbox__inner {
+  background: #ffffff !important;
+  border-color: var(--border-color) !important;
+}
+
+.el-checkbox__inner::after {
+  border-color: #fff !important;
+}
+
+.el-checkbox__input.is-checked .el-checkbox__inner,
+.el-checkbox__input.is-indeterminate .el-checkbox__inner {
+  background: var(--color-primary) !important;
+  border-color: var(--color-primary) !important;
+}
+
+/* --- Divider --- */
+.el-divider {
+  border-color: var(--border-color) !important;
+}
+
+.el-divider__text {
+  background: #ffffff !important;
+  color: var(--text-muted) !important;
+}
+
+/* --- DatePicker --- */
+.el-date-editor .el-range-input {
+  background: transparent !important;
+  color: var(--text-primary) !important;
+}
+
+.el-date-editor .el-range-separator {
+  color: var(--text-muted) !important;
+}
+
+.el-picker-panel {
+  background: #ffffff !important;
+  border: 1px solid var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+/* --- Slider --- */
+.el-slider__runway {
+  background: #e2e8f0 !important;
+}
+
+.el-slider__bar {
+  background: var(--color-primary-gradient) !important;
+}
+
+.el-slider__button {
+  border-color: var(--color-primary) !important;
+}
+
+/* --- InputNumber --- */
+.el-input-number .el-input__inner {
+  text-align: center;
+}
+
+/* --- Loading --- */
+.el-loading-mask {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+}
+
+/* ==================== Utility Classes ==================== */
+.text-gradient {
+  background: var(--color-primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}

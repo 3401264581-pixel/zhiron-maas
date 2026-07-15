@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhiron.maas.ai.chat.mapper.AiMessageMapper">
+
+    <select id="selectByConversationId" resultType="com.zhiron.maas.ai.chat.entity.AiMessage">
+        SELECT id, conversation_id, role, content, tokens, create_time
+        FROM ai_message
+        WHERE conversation_id = #{conversationId}
+        ORDER BY create_time ASC
+    </select>
+
+</mapper>

@@ -1,0 +1,2 @@
+"use strict";(self["webpackChunkzhiron_maas_ui"]=self["webpackChunkzhiron_maas_ui"]||[]).push([[411],{2411(e,t,s){s.d(t,{Z:()=>i,getMessages:()=>u,l:()=>a});var r=s(6879);function i(e){return(0,r.A)({url:"/ai/history/list",method:"get",params:e})}function u(e){return(0,r.A)({url:"/ai/history/"+e+"/messages",method:"get"})}function a(e){return(0,r.A)({url:"/ai/history/"+e,method:"delete"})}}}]);
+//# sourceMappingURL=411.3e4b480b.js.map

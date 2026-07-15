@@ -1,0 +1,19 @@
+# 开发环境配置
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/zhiron_maas?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&serverTimezone=Asia/Shanghai
+    username: root
+    password: root
+  redis:
+    host: localhost
+    port: 6379
+
+logging:
+  level:
+    com.zhiron.maas: debug
+    org.springframework.web: debug
+
+ai:
+  upload:
+    path: ./uploads
+    allowed-types: image/png,image/jpeg,image/gif,image/webp
